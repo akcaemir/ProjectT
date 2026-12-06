@@ -1,0 +1,31 @@
+{
+  "_help": "The built-in look. Easiest to change in the panel's Studio tab. To edit by hand, see assets/README.md. Unit types left out (here: archer, knight, giant) use their built-in look.",
+
+  "background": "#14181f",
+  "ground": { "texture": "", "color": "#ffffff", "repeat": 2 },
+
+  "red": {
+    "color": "#e53935",
+    "units": {
+      "soldier": {
+        "model": "", "anims": [], "scale": 1, "turn": 0, "tint": 0.5, "speed": 1,
+        "clips": { "idle": "idle", "walk": "walk|run", "attack": "attack|punch|slash|sword|shoot", "death": "death|die|dead",
+                   "win": "victory|cheer|celebrat|dance|(^|[^a-z])win|wave|jump" }
+      }
+    },
+    "base": { "model": "", "scale": 1, "turn": 0, "tint": 0.4 }
+  },
+  "blue": {
+    "color": "#1e88e5",
+    "units": {
+      "soldier": {
+        "model": "", "anims": [], "scale": 1, "turn": 0, "tint": 0.5, "speed": 1,
+        "clips": { "idle": "idle", "walk": "walk|run", "attack": "attack|punch|slash|sword|shoot", "death": "death|die|dead",
+                   "win": "victory|cheer|celebrat|dance|(^|[^a-z])win|wave|jump" }
+      }
+    },
+    "base": { "model": "", "scale": 1, "turn": 0, "tint": 0.4 }
+  },
+
+  "effects": { "particles": true, "shadows": true, "shake": true }
+}

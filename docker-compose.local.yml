@@ -1,0 +1,32 @@
+# Local-only variant without Tailscale: http://127.0.0.1:8000 on this machine only.
+#   docker compose -f docker-compose.local.yml up -d --build
+# To reach it from your phone with Tailscale installed on this PC instead of the sidecar:
+#   tailscale serve --bg 8000      ->  https://<this-pc>.<tailnet>.ts.net
+services:
+  app:
+    build: .
+    image: projectt:local
+    env_file: .env
+    environment:                             # container-specific: always win over .env
+      HOST: 0.0.0.0
+      DATA_DIR: /data
+      CHROME_PATH: /usr/bin/chromium
+      NO_SANDBOX: "1"
+      # GPU: see docker-compose.yml. No NVIDIA GPU? Delete the lines marked "GPU".
+      LD_LIBRARY_PATH: /usr/lib/wsl/lib        # GPU
+      GALLIUM_DRIVER: d3d12                    # GPU
+      MESA_D3D12_DEFAULT_ADAPTER_NAME: NVIDIA  # GPU
+    gpus: all                                # GPU
+    ports:
+      - "127.0.0.1:8000:8000"                # loopback only: not reachable from your LAN
+    volumes:
+      - projectt-data:/data
+      - ./assets:/app/assets:ro
+      - /usr/lib/wsl:/usr/lib/wsl:ro         # GPU
+    shm_size: 1gb
+    mem_limit: 2g
+    stop_grace_period: 20s
+    restart: unless-stopped
+
+volumes:
+  projectt-data:

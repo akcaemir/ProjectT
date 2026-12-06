@@ -65,10 +65,31 @@ Runs in a normal browser tab with fake events from a debug panel.
 
 **Done when:** 24 hours of supervised uptime without leaks or drift.
 
-### Phase 5 — Optional extras (only after Phase 4)
+### Phase 5 — Control panel, Docker, multi-platform
+- [x] 5.1 Always-on renderer; admin panel (Live / Admin / Debug) usable on a phone
+- [x] 5.2 Password login, same-origin checks, reachable only via Tailscale sidecar
+- [x] 5.3 One encode, FFmpeg `tee` to YouTube / Twitch / TikTok / Instagram / Kick; one failing platform doesn't stop the others
+- [x] 5.4 Stream keys stored in the data volume, masked in the UI, redacted in logs
+- [x] 5.5 Twitch chat (anonymous, read-only) alongside TikTok
+- [ ] 5.6 YouTube Live chat (needs an API key; mind the daily quota) and Kick chat
+- [ ] 5.7 Supervised multi-platform test: 30 min clean on every enabled platform
+- [x] 5.8 Themeable look: `assets/theme.json`, GLB models with baked animation clips, textures, effects, reload from the panel
+- [x] 5.9 Studio tab: upload library, 3D preview, per-team models, animation mapping (incl. win) and animation packs, sandbox, apply
+- [x] 5.10 GPU rendering in Docker (NVIDIA through WSL 2 Direct3D 12): ~3x less CPU; NVENC available via `ENCODER`
+- [x] 5.11 Unit types (soldier, archer, knight, giant) and a chat command table: word → unit type × count
+- [x] 5.12 Cinematic camera (wide, action, spawn, danger, finale with slow motion) or fixed overview
+- [x] 5.13 Vertical 9:16 or horizontal 16:9 output, chosen in the panel
+
+**Done when:** a supervised 2-hour session runs on two or more platforms without intervention.
+
+**Platform notes:** simulcasting is allowed on YouTube, Twitch and Kick. TikTok RTMP needs an eligible account.
+Instagram issues a new stream key per session, so it can't run unattended. Re-check each platform's rules for
+automated or looping content before running long sessions (safety rule 6).
+
+### Phase 6 — Optional extras (only after Phase 5)
 - Gift-triggered units (with strict caps and a clear policy)
 - NVENC encoding if CPU is the bottleneck
-- Multiple streams, each with its own `.env` and process
+- Both formats at once (a vertical and a horizontal stream side by side): needs a second renderer and encode
 
 ## Known technical caveat
 Piping Puppeteer screenshots into FFmpeg is often too slow for 30 FPS. If Phase 3 stutters, try `canvas.captureStream` with a `MediaRecorder`, or render frames deterministically (fixed timestep, `canvas.toBlob`) and encode offline-style. Decide based on the Phase 3 measurements, not in advance.

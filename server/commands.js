@@ -1,14 +1,35 @@
-export const MAX_COUNT = 3;
-
 export function sanitizeName(s) {
   return String(s ?? '').replace(/[^\p{L}\p{N}_.\- ]/gu, '').trim().slice(0, 16);
 }
 
-// "!red", "!blue", optionally "!red 2" (1-3). Anything else is ignored.
-export function parseCommand(text) {
-  const m = /^\s*!(red|blue)(?:\s+([1-3]))?\s*$/i.exec(String(text ?? '').slice(0, 40));
+// Chat commands. words: the configured command words (lowercase). Returns { team, word } or null:
+//   "!red" / "!blue"                -> plain command (word '')
+//   "!red archer" / "!archer blue"  -> that word for that team
+//   "!archer"                       -> that word, team null (the server picks: the viewer's last team, else the smaller one)
+// A number at the end ("!red 2", the old form) is ignored. Anything else is ordinary chat.
+export function parseCommand(text, words = []) {
+  const m = /^\s*!([a-z0-9]{1,16})(?:\s+([a-z0-9]{1,16}))?(?:\s+\d{1,2})?\s*$/i.exec(String(text ?? '').slice(0, 40));
   if (!m) return null;
-  return { team: m[1].toLowerCase() === 'red' ? 0 : 1, count: m[2] ? Number(m[2]) : 1 };
+  const a = m[1].toLowerCase(), b = m[2]?.toLowerCase();
+  const team = (w) => (w === 'red' ? 0 : w === 'blue' ? 1 : -1);
+  if (team(a) >= 0) {
+    if (b === undefined || /^\d+$/.test(b)) return { team: team(a), word: '' };
+    return words.includes(b) ? { team: team(a), word: b } : null;
+  }
+  if (!words.includes(a)) return null;
+  if (b === undefined || /^\d+$/.test(b)) return { team: null, word: a };
+  return team(b) >= 0 ? { team: team(b), word: a } : null;
+}
+
+// Remembers which team each viewer picked last, so "!archer" alone joins it. Bounded: oldest entries go first.
+export class TeamMemory {
+  constructor(max = 5000) { this.max = max; this.map = new Map(); }
+  get(key) { return this.map.get(key); }
+  set(key, team) {
+    this.map.delete(key);
+    this.map.set(key, team);
+    if (this.map.size > this.max) this.map.delete(this.map.keys().next().value);
+  }
 }
 
 // Per-user cooldown. Returns true (and records) if the user may act now.

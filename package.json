@@ -1,18 +1,24 @@
 {
   "name": "projectt",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server/index.js",
     "mock": "node server/index.js --mock",
     "record": "node server/index.js --mock --record --seconds 60",
-    "test": "node --test"
+    "test": "node --test",
+    "docker:up": "docker compose up -d --build",
+    "docker:logs": "docker compose logs -f app",
+    "docker:down": "docker compose down"
   },
   "dependencies": {
     "dotenv": "18.0.10",
     "puppeteer": "25.17.0",
+    "three": "0.160.0",
     "tiktok-live-connector": "2.5.0",
     "ws": "8.23.0"
   }

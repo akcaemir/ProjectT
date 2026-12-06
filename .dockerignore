@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.*
+!.env.example
+data
+out
+.git
+.claude
+*.log
